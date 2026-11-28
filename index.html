@@ -5,51 +5,818 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff0f6">
 <title>A little love for Deepuu 💗</title>
+
 <style>
-:root{--pink:#d85d91;--deep:#a83d70;--ink:#67465a;--soft:#fff0f6;--lav:#f2efff}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff5f8,#f8f2ff 55%,#fff8f0);overflow-x:hidden;display:flex;align-items:center;justify-content:center}
-main{width:min(calc(100% - 28px),540px);margin:28px auto;position:relative;z-index:1}
-.card{background:#ffffffd9;border:1px solid #f4dce8;border-radius:28px;padding:clamp(22px,5vw,34px);box-shadow:0 18px 55px #b56b8b1c;backdrop-filter:blur(10px)}
-.hero{text-align:center;padding:10px 10px 16px}.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:#bd6a91;font-weight:750}
-h1{font-size:clamp(2.2rem,9vw,3.5rem);line-height:1.05;margin:12px 0;color:var(--deep);font-family:Georgia,serif;font-weight:500}
-h2{font-size:1.45rem;color:var(--deep);margin:0 0 8px}p{line-height:1.65;margin:8px 0}.sub{color:#98778a}.flower{font-size:2rem;letter-spacing:.3em;margin:12px}.section{margin-top:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.option{border:1px solid #f0d5e2;background:#fffafd;color:var(--ink);padding:15px 12px;border-radius:17px;font:inherit;font-size:.96rem;min-height:62px;cursor:pointer;transition:.2s}.option:hover{transform:translateY(-2px);border-color:#e5a9c4}.option.selected{background:#ffe5f0;border:2px solid #d875a0;color:#963b68;font-weight:700}
-.wide{width:100%;border:0;border-radius:17px;padding:16px;font:inherit;font-weight:750;font-size:1rem;color:white;background:linear-gradient(100deg,#d96f9c,#a978c5);cursor:pointer;box-shadow:0 8px 20px #bd6b9633;margin-top:18px;transition:.2s}.wide:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 24px #bd6b9644}.wide:disabled{opacity:.4;cursor:not-allowed}
-.back-btn{background:none;border:none;color:#bd6a91;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;padding:0 0 12px;display:inline-flex;align-items:center;gap:4px}.back-btn:hover{color:var(--deep);text-decoration:underline}.hidden{display:none!important}.slide{animation:fadeSlide .45s ease both}
-#slide0{min-height:65vh;display:flex;align-items:center;justify-content:center}.photo-start{border:0;background:none;width:100%;padding:10px;cursor:pointer;color:var(--deep);text-align:center}.photo-glow{position:relative;width:min(100%,340px);margin:auto;padding:8px;border-radius:28px;background:linear-gradient(135deg,#ffc3dc,#d9c2ff,#ffe3c5);box-shadow:0 0 25px #e8a1c566,0 0 60px #d9b8f555;animation:glowPulse 3s ease-in-out infinite}.photo-glow img{display:block;width:100%;height:400px;object-fit:cover;object-position:center;border-radius:22px}.photo-heart{position:absolute;top:-20px;right:-12px;font-size:2.5rem;animation:heartBeat 1.8s infinite}.photo-hint{margin-top:22px;font-size:1rem;font-weight:700;color:var(--deep);animation:hintPulse 2s infinite}.photo-subtitle{margin-top:8px;color:#98778a;font-size:.9rem}
-.note{background:linear-gradient(145deg,#fff0f6,#f7f1ff);border:1px solid #f3dce8;border-radius:22px;padding:23px;text-align:center}.note .emoji{font-size:3.2rem;display:block;animation:bob 2s ease-in-out infinite}.note p{font-family:Georgia,serif;font-size:1.08rem;line-height:1.8;color:#70465d}.signature{color:var(--deep);font-weight:750;margin-top:18px;font-size:1.05rem}.small{font-size:.88rem;color:#9b7c8d}.footer{text-align:center;margin:22px 0 0;color:#ad8298;font-size:.85rem}
-.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:0;animation:floatUp linear forwards;opacity:.65}@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}@keyframes fadeSlide{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}@keyframes glowPulse{0%,100%{box-shadow:0 0 20px #e8a1c566,0 0 40px #d9b8f533}50%{box-shadow:0 0 35px #e8a1c599,0 0 65px #d9b8f588}}@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}@keyframes hintPulse{0%,100%{opacity:.65}50%{opacity:1}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.card{padding:21px}.photo-glow img{height:330px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+:root{
+  --pink:#d85d91;
+  --deep:#a83d70;
+  --ink:#67465a;
+  --soft:#fff0f6;
+  --lav:#f2efff;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(145deg,#fff5f8,#f8f2ff 55%,#fff8f0);
+  overflow-x:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+main{
+  width:min(calc(100% - 28px),540px);
+  margin:28px auto;
+  position:relative;
+  z-index:1;
+}
+
+.card{
+  background:#ffffffd9;
+  border:1px solid #f4dce8;
+  border-radius:28px;
+  padding:clamp(22px,5vw,34px);
+  box-shadow:0 18px 55px #b56b8b1c;
+  backdrop-filter:blur(10px);
+}
+
+.hero{
+  text-align:center;
+  padding:10px 10px 16px;
+}
+
+.eyebrow{
+  font-size:.76rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#bd6a91;
+  font-weight:750;
+}
+
+h1{
+  font-size:clamp(2.2rem,9vw,3.5rem);
+  line-height:1.05;
+  margin:12px 0;
+  color:var(--deep);
+  font-family:Georgia,serif;
+  font-weight:500;
+}
+
+h2{
+  font-size:1.45rem;
+  color:var(--deep);
+  margin:0 0 8px;
+}
+
+p{
+  line-height:1.65;
+  margin:8px 0;
+}
+
+.sub{
+  color:#98778a;
+}
+
+.flower{
+  font-size:2rem;
+  letter-spacing:.3em;
+  margin:12px;
+}
+
+.section{
+  margin-top:16px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+
+.option{
+  border:1px solid #f0d5e2;
+  background:#fffafd;
+  color:var(--ink);
+  padding:15px 12px;
+  border-radius:17px;
+  font:inherit;
+  font-size:.96rem;
+  min-height:62px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.option:hover{
+  transform:translateY(-2px);
+  border-color:#e5a9c4;
+}
+
+.option.selected{
+  background:#ffe5f0;
+  border:2px solid #d875a0;
+  color:#963b68;
+  font-weight:700;
+}
+
+.wide{
+  width:100%;
+  border:0;
+  border-radius:17px;
+  padding:16px;
+  font:inherit;
+  font-weight:750;
+  font-size:1rem;
+  color:white;
+  background:linear-gradient(100deg,#d96f9c,#a978c5);
+  cursor:pointer;
+  box-shadow:0 8px 20px #bd6b9633;
+  margin-top:18px;
+  transition:.2s;
+}
+
+.wide:hover:not(:disabled){
+  transform:translateY(-1px);
+  box-shadow:0 10px 24px #bd6b9644;
+}
+
+.wide:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.back-btn{
+  background:none;
+  border:none;
+  color:#bd6a91;
+  font:inherit;
+  font-size:.9rem;
+  font-weight:600;
+  cursor:pointer;
+  padding:0 0 12px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+
+.back-btn:hover{
+  color:var(--deep);
+  text-decoration:underline;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.slide{
+  animation:fadeSlide .45s ease both;
+}
+
+/* PHOTO WELCOME SCREEN */
+
+#slide0{
+  min-height:65vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.photo-start{
+  border:0;
+  background:none;
+  width:100%;
+  padding:10px;
+  cursor:pointer;
+  color:var(--deep);
+  text-align:center;
+}
+
+.photo-glow{
+  position:relative;
+  width:min(100%,340px);
+  margin:auto;
+  padding:8px;
+  border-radius:28px;
+  background:linear-gradient(135deg,#ffc3dc,#d9c2ff,#ffe3c5);
+  box-shadow:0 0 25px #e8a1c566,0 0 60px #d9b8f555;
+  animation:glowPulse 3s ease-in-out infinite;
+}
+
+/* IMAGE POSITION FIX */
+.photo-glow img{
+  display:block;
+  width:100%;
+  height:400px;
+  object-fit:cover;
+
+  /* Shift the visible framing downward */
+  object-position:center 65%;
+
+  border-radius:22px;
+}
+
+.photo-heart{
+  position:absolute;
+  top:-20px;
+  right:-12px;
+  font-size:2.5rem;
+  animation:heartBeat 1.8s infinite;
+}
+
+.photo-hint{
+  margin-top:22px;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--deep);
+  animation:hintPulse 2s infinite;
+}
+
+.photo-subtitle{
+  margin-top:8px;
+  color:#98778a;
+  font-size:.9rem;
+}
+
+/* LOVE LETTER */
+
+.note{
+  background:linear-gradient(145deg,#fff0f6,#f7f1ff);
+  border:1px solid #f3dce8;
+  border-radius:22px;
+  padding:23px;
+  text-align:center;
+}
+
+.note .emoji{
+  font-size:3.2rem;
+  display:block;
+  animation:bob 2s ease-in-out infinite;
+}
+
+.note p{
+  font-family:Georgia,serif;
+  font-size:1.08rem;
+  line-height:1.8;
+  color:#70465d;
+}
+
+.signature{
+  color:var(--deep);
+  font-weight:750;
+  margin-top:18px;
+  font-size:1.05rem;
+}
+
+.small{
+  font-size:.88rem;
+  color:#9b7c8d;
+}
+
+.footer{
+  text-align:center;
+  margin:22px 0 0;
+  color:#ad8298;
+  font-size:.85rem;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  z-index:0;
+  animation:floatUp linear forwards;
+  opacity:.65;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh) rotate(25deg);
+    opacity:0;
+  }
+}
+
+@keyframes bob{
+  0%,100%{
+    transform:translateY(0) rotate(-4deg);
+  }
+  50%{
+    transform:translateY(-9px) rotate(4deg);
+  }
+}
+
+@keyframes fadeSlide{
+  0%{
+    transform:translateY(14px);
+    opacity:0;
+  }
+  100%{
+    transform:translateY(0);
+    opacity:1;
+  }
+}
+
+@keyframes glowPulse{
+  0%,100%{
+    box-shadow:0 0 20px #e8a1c566,0 0 40px #d9b8f533;
+  }
+  50%{
+    box-shadow:0 0 35px #e8a1c599,0 0 65px #d9b8f588;
+  }
+}
+
+@keyframes heartBeat{
+  0%,100%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.2);
+  }
+}
+
+@keyframes hintPulse{
+  0%,100%{
+    opacity:.65;
+  }
+  50%{
+    opacity:1;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:390px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .card{
+    padding:21px;
+  }
+
+  .photo-glow img{
+    height:330px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
+
 <body>
-<main><section class="card">
+
+<main>
+<section class="card">
+
 <!-- SLIDE 0: PHOTO WELCOME -->
-<div id="slide0" class="slide"><button class="photo-start" id="startExperience" aria-label="Tap our photo to open your surprise"><div class="photo-glow"><img src="our_photo.jpg" alt="A special memory"><span class="photo-heart">💗</span></div><div class="photo-hint">✨ Tap our picture to open your surprise ✨</div><div class="photo-subtitle">A little something made with love ♡</div></button></div>
+
+<div id="slide0" class="slide">
+  <button
+    class="photo-start"
+    id="startExperience"
+    aria-label="Tap our photo to open your surprise"
+  >
+    <div class="photo-glow">
+      <img src="our_photo.jpg" alt="A special memory">
+      <span class="photo-heart">💗</span>
+    </div>
+
+    <div class="photo-hint">
+      ✨ Tap our picture to open your surprise ✨
+    </div>
+
+    <div class="photo-subtitle">
+      A little something made with love ♡
+    </div>
+  </button>
+</div>
+
+
 <!-- SLIDE 1: MOOD -->
-<div id="slide1" class="slide hidden"><header class="hero"><div class="eyebrow">a little surprise, made with love</div><h1>Hey, Deepuu! ♡</h1><p class="sub">On the easy days and the difficult ones, here's a tiny reminder that you're loved.</p><div class="flower">🌷 🧸 💗</div><p>Today, you don't have to explain how you feel. Just choose what your heart needs.</p></header><div id="stepMood" class="section"><h2>1. How are you feeling, baby?</h2><p class="small">Every feeling is welcome here. Pick the one that feels closest.</p><div class="grid" id="moods"><button class="option" data-value="crampy">🌧️ Crampy & uncomfortable</button><button class="option" data-value="sad">🥺 A little sad</button><button class="option" data-value="irritated">🌶️ Irritated or moody</button><button class="option" data-value="tired">😴 Tired & sleepy</button><button class="option" data-value="love">💗 Needing extra love</button><button class="option" data-value="okay">🌼 I'm doing okay</button></div></div></div>
+
+<div id="slide1" class="slide hidden">
+
+  <header class="hero">
+
+    <div class="eyebrow">
+      a little surprise, made with love
+    </div>
+
+    <h1>Hey, Deepuu! ♡</h1>
+
+    <p class="sub">
+      On the easy days and the difficult ones,
+      here's a tiny reminder that you're loved.
+    </p>
+
+    <div class="flower">🌷 🧸 💗</div>
+
+    <p>
+      Today, you don't have to explain how you feel.
+      Just choose what your heart needs.
+    </p>
+
+  </header>
+
+  <div id="stepMood" class="section">
+
+    <h2>1. How are you feeling, baby?</h2>
+
+    <p class="small">
+      Every feeling is welcome here.
+      Pick the one that feels closest.
+    </p>
+
+    <div class="grid" id="moods">
+
+      <button class="option" data-value="crampy">
+        🌧️ Crampy & uncomfortable
+      </button>
+
+      <button class="option" data-value="sad">
+        🥺 A little sad
+      </button>
+
+      <button class="option" data-value="irritated">
+        🌶️ Irritated or moody
+      </button>
+
+      <button class="option" data-value="tired">
+        😴 Tired & sleepy
+      </button>
+
+      <button class="option" data-value="love">
+        💗 Needing extra love
+      </button>
+
+      <button class="option" data-value="okay">
+        🌼 I'm doing okay
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
 <!-- SLIDE 2: COMFORT -->
-<div id="slide2" class="slide hidden"><button class="back-btn" id="backToMood">← Change mood</button><h2>2. What would make you feel loved?</h2><p class="small">Choose your kind of comfort. You can change your mind anytime.</p><div class="grid" id="comforts"><button class="option" data-value="hug">🫂 A warm hug</button><button class="option" data-value="kiss">💋 A forehead kiss</button><button class="option" data-value="cuddle">🧸 Cozy cuddles</button><button class="option" data-value="message">💌 A cute message</button><button class="option" data-value="space">🤍 Just some space</button></div><button class="wide" id="openLetter" disabled>Open your little love letter 💌</button></div>
+
+<div id="slide2" class="slide hidden">
+
+  <button class="back-btn" id="backToMood">
+    ← Change mood
+  </button>
+
+  <h2>2. What would make you feel loved?</h2>
+
+  <p class="small">
+    Choose your kind of comfort.
+    You can change your mind anytime.
+  </p>
+
+  <div class="grid" id="comforts">
+
+    <button class="option" data-value="hug">
+      🫂 A warm hug
+    </button>
+
+    <button class="option" data-value="kiss">
+      💋 A forehead kiss
+    </button>
+
+    <button class="option" data-value="cuddle">
+      🧸 Cozy cuddles
+    </button>
+
+    <button class="option" data-value="message">
+      💌 A cute message
+    </button>
+
+    <button class="option" data-value="space">
+      🤍 Just some space
+    </button>
+
+  </div>
+
+  <button class="wide" id="openLetter" disabled>
+    Open your little love letter 💌
+  </button>
+
+</div>
+
+
 <!-- SLIDE 3: LETTER -->
-<div id="slide3" class="slide hidden" aria-live="polite"></div>
-<div class="footer hidden">Made with all my love, just for you. ♡</div>
-</section></main>
+
+<div id="slide3" class="slide hidden" aria-live="polite">
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer hidden">
+  Made with all my love, just for you. ♡
+</div>
+
+</section>
+</main>
+
+
 <script>
-const moodLines={crampy:"I wish I could make those cramps disappear and wrap the whole day in softness for you.",sad:"You don't have to hide a single feeling from me, my love. I'm here for the happy moments and the teary ones too.",irritated:"You don't have to be cheerful or patient every second. It's okay to have a difficult day, sweetheart.",tired:"You deserve rest, warmth, and absolutely no pressure to do anything right now.",love:"Then extra love is exactly what you're getting, my favourite girl. Consider this your little pocket of affection.",okay:"I'm happy you're doing okay, baby. I hope this little surprise makes your day even sweeter."};
-const letters={hug:{emoji:"🫂",title:"A big, warm hug for you",text:"Come here, my Deepuu. Imagine me wrapping my arms around you and holding you close, with your head resting against me. You don't have to say anything or pretend to be okay. Just breathe, relax, and stay in this hug for as long as you need. If I could, I'd hold you until the world felt a little softer. ❤️"},kiss:{emoji:"💋",title:"A thousand little kisses",text:"One gentle kiss on your forehead, one on your cheek, and a thousand more just because I love you. I wish I could be right there beside you, reminding you how precious you are to me. Until then, here's a little bundle of kisses from me. Mwah! 💋"},cuddle:{emoji:"🧸",title:"Your cozy cuddle corner",text:"Come get cozy, baby. Imagine a soft blanket, your favourite comfort show, something warm to sip, and my arms around you. You can rest your head on me and forget about everything else for a while. No need to talk, no need to do anything. Just you being comfy. 🧸"},message:{emoji:"💌",title:"A little reminder, my love",text:"Hey, my favourite human. You don't have to be cheerful, energetic, or perfectly okay for me to love you. You can be sleepy, quiet, moody, emotional, or anything in between. I love you exactly as you are, on every kind of day. You're precious to me, Deepuu. Always. 💗"},space:{emoji:"🤍",title:"All the space you need",text:"My Deepuu, take all the time you need. You don't have to reply, explain, or keep a conversation going. Rest, relax, and do whatever feels right for you. I'll be right here whenever you feel like coming back. No pressure, no expectations—just love. 🤍"}};
-let selectedMood="",selectedComfort="";
-const slide0=document.getElementById("slide0"),slide1=document.getElementById("slide1"),slide2=document.getElementById("slide2"),slide3=document.getElementById("slide3"),footer=document.querySelector(".footer");
-function showSlide(targetSlide){[slide0,slide1,slide2,slide3].forEach(s=>s.classList.add("hidden"));targetSlide.classList.remove("hidden");footer.classList.toggle("hidden",targetSlide===slide0);window.scrollTo({top:0,behavior:"smooth"});}
-function selectIn(group,value){document.querySelectorAll(`#${group} .option`).forEach(b=>b.classList.toggle("selected",b.dataset.value===value));}
-document.getElementById("startExperience").addEventListener("click",()=>showSlide(slide1));
-document.querySelectorAll("#moods .option").forEach(b=>b.addEventListener("click",()=>{selectedMood=b.dataset.value;selectIn("moods",selectedMood);setTimeout(()=>showSlide(slide2),200);}));
-document.getElementById("backToMood").addEventListener("click",()=>showSlide(slide1));
-document.querySelectorAll("#comforts .option").forEach(b=>b.addEventListener("click",()=>{selectedComfort=b.dataset.value;selectIn("comforts",selectedComfort);document.getElementById("openLetter").disabled=false;}));
-document.getElementById("openLetter").addEventListener("click",()=>{const item=letters[selectedComfort];if(!item||!selectedMood)return;slide3.innerHTML=`<div class="note"><span class="emoji">${item.emoji}</span><h2>${item.title}</h2><p><em>${moodLines[selectedMood]}</em></p><p>${item.text}</p><div class="signature">I love you, always. ♡<br>— Hrushikesh</div></div><button class="wide" id="again">Choose another kind of comfort</button>`;showSlide(slide3);document.getElementById("again").addEventListener("click",()=>{selectedComfort="";selectIn("comforts","");document.getElementById("openLetter").disabled=true;showSlide(slide2);});});
-function heart(){const el=document.createElement("span");el.className="heart";el.textContent=["♡","💗","✿","💕"][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+"vw";el.style.fontSize=(14+Math.random()*17)+"px";el.style.animationDuration=(7+Math.random()*6)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),14000);}
+
+/* MOOD MESSAGES */
+
+const moodLines = {
+  crampy:
+    "I wish I could make those cramps disappear and wrap the whole day in softness for you.",
+
+  sad:
+    "You don't have to hide a single feeling from me, my love. I'm here for the happy moments and the teary ones too.",
+
+  irritated:
+    "You don't have to be cheerful or patient every second. It's okay to have a difficult day, sweetheart.",
+
+  tired:
+    "You deserve rest, warmth, and absolutely no pressure to do anything right now.",
+
+  love:
+    "Then extra love is exactly what you're getting, my favourite girl. Consider this your little pocket of affection.",
+
+  okay:
+    "I'm happy you're doing okay, baby. I hope this little surprise makes your day even sweeter."
+};
+
+
+/* LOVE LETTERS */
+
+const letters = {
+
+  hug: {
+    emoji:"🫂",
+    title:"A big, warm hug for you",
+    text:
+      "Come here, my Deepuu. Imagine me wrapping my arms around you and holding you close, with your head resting against me. You don't have to say anything or pretend to be okay. Just breathe, relax, and stay in this hug for as long as you need. If I could, I'd hold you until the world felt a little softer. ❤️"
+  },
+
+  kiss: {
+    emoji:"💋",
+    title:"A thousand little kisses",
+    text:
+      "One gentle kiss on your forehead, one on your cheek, and a thousand more just because I love you. I wish I could be right there beside you, reminding you how precious you are to me. Until then, here's a little bundle of kisses from me. Mwah! 💋"
+  },
+
+  cuddle: {
+    emoji:"🧸",
+    title:"Your cozy cuddle corner",
+    text:
+      "Come get cozy, baby. Imagine a soft blanket, your favourite comfort show, something warm to sip, and my arms around you. You can rest your head on me and forget about everything else for a while. No need to talk, no need to do anything. Just you being comfy. 🧸"
+  },
+
+  message: {
+    emoji:"💌",
+    title:"A little reminder, my love",
+    text:
+      "Hey, my favourite human. You don't have to be cheerful, energetic, or perfectly okay for me to love you. You can be sleepy, quiet, moody, emotional, or anything in between. I love you exactly as you are, on every kind of day. You're precious to me, Deepuu. Always. 💗"
+  },
+
+  space: {
+    emoji:"🤍",
+    title:"All the space you need",
+    text:
+      "My Deepuu, take all the time you need. You don't have to reply, explain, or keep a conversation going. Rest, relax, and do whatever feels right for you. I'll be right here whenever you feel like coming back. No pressure, no expectations—just love. 🤍"
+  }
+
+};
+
+
+/* VARIABLES */
+
+let selectedMood = "";
+let selectedComfort = "";
+
+
+/* GET HTML ELEMENTS */
+
+const slide0 = document.getElementById("slide0");
+const slide1 = document.getElementById("slide1");
+const slide2 = document.getElementById("slide2");
+const slide3 = document.getElementById("slide3");
+const footer = document.querySelector(".footer");
+
+
+/* SLIDE NAVIGATION */
+
+function showSlide(targetSlide){
+
+  [slide0,slide1,slide2,slide3].forEach(slide => {
+    slide.classList.add("hidden");
+  });
+
+  targetSlide.classList.remove("hidden");
+
+  footer.classList.toggle("hidden",targetSlide === slide0);
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* SELECT BUTTON */
+
+function selectIn(group,value){
+
+  document.querySelectorAll(`#${group} .option`).forEach(button => {
+
+    button.classList.toggle(
+      "selected",
+      button.dataset.value === value
+    );
+
+  });
+
+}
+
+
+/* PHOTO CLICK -> OPEN WEBSITE */
+
+document.getElementById("startExperience")
+.addEventListener("click",() => {
+
+  showSlide(slide1);
+
+});
+
+
+/* STEP 1: SELECT MOOD */
+
+document.querySelectorAll("#moods .option")
+.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    selectedMood = button.dataset.value;
+
+    selectIn("moods",selectedMood);
+
+    setTimeout(() => {
+      showSlide(slide2);
+    },200);
+
+  });
+
+});
+
+
+/* BACK BUTTON */
+
+document.getElementById("backToMood")
+.addEventListener("click",() => {
+
+  showSlide(slide1);
+
+});
+
+
+/* STEP 2: SELECT COMFORT */
+
+document.querySelectorAll("#comforts .option")
+.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    selectedComfort = button.dataset.value;
+
+    selectIn("comforts",selectedComfort);
+
+    document.getElementById("openLetter").disabled = false;
+
+  });
+
+});
+
+
+/* STEP 3: OPEN LOVE LETTER */
+
+document.getElementById("openLetter")
+.addEventListener("click",() => {
+
+  const item = letters[selectedComfort];
+
+  if(!item || !selectedMood){
+    return;
+  }
+
+  slide3.innerHTML = `
+
+    <div class="note">
+
+      <span class="emoji">
+        ${item.emoji}
+      </span>
+
+      <h2>
+        ${item.title}
+      </h2>
+
+      <p>
+        <em>
+          ${moodLines[selectedMood]}
+        </em>
+      </p>
+
+      <p>
+        ${item.text}
+      </p>
+
+      <div class="signature">
+        I love you, always. ♡
+        <br>
+        — Hrushikesh
+      </div>
+
+    </div>
+
+    <button class="wide" id="again">
+      Choose another kind of comfort
+    </button>
+
+  `;
+
+  showSlide(slide3);
+
+
+  /* CHOOSE AGAIN */
+
+  document.getElementById("again")
+  .addEventListener("click",() => {
+
+    selectedComfort = "";
+
+    selectIn("comforts","");
+
+    document.getElementById("openLetter").disabled = true;
+
+    showSlide(slide2);
+
+  });
+
+});
+
+
+/* FLOATING HEARTS */
+
+function heart(){
+
+  const el = document.createElement("span");
+
+  el.className = "heart";
+
+  el.textContent = [
+    "♡",
+    "💗",
+    "✿",
+    "💕"
+  ][Math.floor(Math.random()*4)];
+
+  el.style.left = Math.random()*100 + "vw";
+
+  el.style.fontSize =
+    (14 + Math.random()*17) + "px";
+
+  el.style.animationDuration =
+    (7 + Math.random()*6) + "s";
+
+  document.body.appendChild(el);
+
+  setTimeout(() => {
+    el.remove();
+  },14000);
+
+}
+
 setInterval(heart,1100);
+
 </script>
+
 </body>
 </html>
